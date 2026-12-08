@@ -53,6 +53,7 @@ python dotmatrix.py --list-palettes
 |---|---|
 | `--cols 120` | 横向格子数，越大越细腻（输出宽 = cols × cell） |
 | `--cell 12` | 每格像素尺寸，越大字形越粗 |
+| `--inset 0.16` | 格间留白：字形四周空隙占格子的比例（内置字形和 PNG 素材都生效） |
 | `--preset ref1\|ref2\|green\|photo` | 预设风格 |
 | `--color source\|palette\|tint` | 上色方式；`--palette neon\|cyber\|violet\|green\|mono` |
 | `--detail 1.2` | 局部对比，保留亮区里的 logo / 文字 |
@@ -62,6 +63,29 @@ python dotmatrix.py --list-palettes
 | `--contrast` `--gamma` `--black` `--auto` | 亮度曲线 |
 | `--crop l,t,r,b` | 先裁剪再处理（像素） |
 | `--scale 2` | 输出放大 |
+| `--glyph-dir dot` | 字形图片目录，默认就是脚本旁的 `dot/`；`--glyph-dir builtin` 用内置点阵 |
+| `--glyph-weight 1.0` | 字形覆盖率增益；素材太「重」导致亮部糊白时调小 |
+| `--tiers 12221\|1331\|flat` | 明度分层方式，默认 `12221`（见下） |
+| `--hue-shift 200` | 层内按色相选字形时，色相轮的起点角度 |
+| `--grey-sat 0.15` | 饱和度低于此值（灰/白）用层内第一个字形 |
+| `--tier-comp 1` | 层内亮度补偿，抵消同层字形覆盖率差 |
+| `--value-mix 0.3` | 明度算法：0 = 人眼亮度（蓝紫偏暗），1 = RGB 最大值 |
+
+**明度分层**
+
+明度决定格子落在哪一层，最暗、最亮两端始终是同一批字形；同一层有多个字形时，按颜色挑其中一个：
+
+- `12221`（默认，5 层）：#1 \| #2 #3 \| #4 #5 \| #6 #7 \| #8
+- `1331`（4 层）：#1 \| #2 #3 #4 \| #5 #6 #7 \| #8
+- `flat`：每档一个字形（旧方式）
+
+层内有 k 个字形时，色相轮从 `--hue-shift` 起均分成 k 段，依次对应层内字形。
+
+网页端 `dotmatrix.html` 内置了同一套素材。换素材后重新内联一次：
+
+```bash
+.venv/bin/python embed_glyphs.py dot dotmatrix.html
+```
 
 主体本身很亮（白色产品图）时，`--hdr`、`--glow`、`--whiten` 都要压低，否则会糊成白块；
 主体越小 `--cols` 要越大，文字至少要占 ~25 格高才可读。

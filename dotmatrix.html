@@ -88,8 +88,23 @@ input[type=file]{display:none}
 
 <script>
 // ------------------------------------------------------------------ 数据
-const GLYPHS = ['plus','box','boxbar','quad','x','grid3','grid4','solid'];
-const GLYPH_LABEL = {plus:'十字',box:'方框',boxbar:'框+横',quad:'四点',x:'叉',grid3:'3×3点',grid4:'4×4点',solid:'实心'};
+/* glyph-assets:begin */
+const GLYPH_ASSETS = [
+  {name:'g0', label:'#1', cov:0.139, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHVJREFUeAHt2TEKgEAMBdEf2ftfOWJrIQirQ2BeaSMDUTZsJekMdmQ4A2jr/qD7+ZOoqnzp7fsdIZoBNANo4wOun6pnIZIBNANoBtBWNvt7n3CEaAbQDKC5D9AcIZoBNANo3g/s5v3ANAbQDKC5D9AcIdr4gBM00BNfsDd7nwAAAABJRU5ErkJggg=='},
+  {name:'g1', label:'#2', cov:0.250, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHdJREFUeAHt2EEKgDAMBdEf8f5XrrjUhSIWh8i8GwykNG0lGWlsSXMG0NZMNsb1kaqqzOQI0QygGUAzgGYAzQCaAbT2Aftyfljg7/Z52vk94QjRDKAZQPvfPfCW/0IPGUAzgGYAzQCaATQDaAbQpr8HvuYI0doHbBFADVspDZJ6AAAAAElFTkSuQmCC'},
+  {name:'g2', label:'#3', cov:0.444, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHdJREFUeAHt2rEKgDAMANFE/P9fjjjaRQThmvbepttBtNA2I6KisSOaM4B2ji+q5v4kMvPx7AjRDKAZQFtvHXgz/of/9nUdcoRoBtAMoBlAM4BmAM0AmgE0A2gG0Ayg7bcvNNv5gSNEM4BmAK19wL3Z710JkgG0C/8fC2COkaFLAAAAAElFTkSuQmCC'},
+  {name:'g3', label:'#4', cov:0.361, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAIZJREFUeAHt2UEKgCAUANFvdP8rGy1roYjV9GXesogYsNIsEVEjsS2SM4C23w/U2n4kSinN819f7xCiGUAzgLbed6D3nn7b6P0dQjQDaAbQ0gecL93LBLw3H6e5HvgbA2gG0Nb7Dsya/S80yiFEM4BmAM39gae5P5CNATQDaK4HaA4hWvqAA3+yGWVbL82lAAAAAElFTkSuQmCC'},
+  {name:'g4', label:'#5', cov:0.528, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHpJREFUeAHt2rEKgDAMANFE/P9fjjjaRYTCNfbepttBtAbMiKho7IjmDKCd442qtR+JzHxcO0I0A2gG0P53DrwZ38OzfT2HHCGaATQDaPudA6vtC44QzQCaATT3gdncB7oxgGYAzX2A5gjRDKAZQGsfcH/c+68EyQDaBVQmEWEKxfDPAAAAAElFTkSuQmCC'},
+  {name:'g5', label:'#6', cov:0.528, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAIZJREFUeAHt2EEKgDAMAMFU/P+XK157UCTWNWXnqCAsRIxtEdGjsC2KM4C2jxd6z70SrbXL+28/3xGiGUAzgGYAzQDaertQVnbXecoRopUPOJfr1NDO/n+44wjRDKAZQFvvO/D1LvOU50J/4//AaPbZ6MgRohlAM4BmAM0AmudCNEeIVj7gAH8ZFlyvJicKAAAAAElFTkSuQmCC'},
+  {name:'g6', label:'#7', cov:0.583, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAH9JREFUeAHt2rEKgDAMANFE/P9fjjiapUiFs3pvU3A4qNZAMyIqFrbF4gyg7f1G1btficy8XLuEaAbQDKB9bx8Y6d/hbrSPzD7fuYRoBtAMoP1vH5idF56eN1xCNANoBtCcBzrngZsMoBlAM4DmPEAzgGYAzQDa+XPuWQmSAbQDkAYdW/Irvx0AAAAASUVORK5CYII='},
+  {name:'g7', label:'#8', cov:0.688, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAMFJREFUeAHt2cEJxCAQheFxO7AD+7+IFdiCnWgHs87CQhKT83PC+yCHBA/zQ/AyQURUHPuIcwxAuw1IKUmtVXrvoqrwJ+f8m+mJHp95UOfguhubyWa7zrsEzFrd1fwrloAgl2t0npNdjTEkxnj65irAhBBO77xG0RiAxgA0BqAxAI0BaAxAYwAaA9AYgMYANAagMQCNAWgMQHtfgC0RPFkCWmuyq1LK7fd3Lfn+Ebss+2xwW+49DL8u+bzhNYrmPuALQbMCrRl0w/AAAAAASUVORK5CYII='},
+];
+/* glyph-assets:end */
+const BUILTIN_GLYPHS = ['plus','box','boxbar','quad','x','grid3','grid4','solid'];
+const BUILTIN_LABEL = {plus:'十字',box:'方框',boxbar:'框+横',quad:'四点',x:'叉',grid3:'3×3点',grid4:'4×4点',solid:'实心'};
+const USE_ASSETS = GLYPH_ASSETS.length >= 2;
+const GLYPHS = USE_ASSETS ? GLYPH_ASSETS.map(a => a.name) : BUILTIN_GLYPHS;
+const GLYPH_LABEL = USE_ASSETS ? Object.fromEntries(GLYPH_ASSETS.map(a => [a.name, a.label])) : BUILTIN_LABEL;
 
 const PALETTES = {
   neon:  [[0,[5,9,16]],[.30,[14,18,52]],[.50,[52,40,190]],[.66,[40,90,255]],[.82,[56,210,245]],[1,[255,255,255]]],
@@ -101,22 +116,27 @@ const PALETTES = {
 const PALETTE_LABEL = {neon:'霓虹 蓝紫青',cyber:'赛博 蓝+青绿',green:'品牌绿',violet:'紫+品红',mono:'单色青',custom:'自定义'};
 
 const DEFAULTS = {
-  cols:140, cell:12, inset:0.16, cropL:0, cropT:0, cropR:0, cropB:0,
-  auto:true, pLo:3, pHi:99.5, gamma:0.9, contrast:1.1, black:0.04, detail:1.0, cut:0.02, dither:0.8, ditherMode:'bayer', seed:1,
+  cols:48, cell:28, inset:0.16, cropL:0, cropT:0, cropR:0, cropB:0,
+  auto:true, pLo:3, pHi:99.5, gamma:0.9, contrast:1.0, black:0.02, detail:1.0, cut:0, dither:0.45, ditherMode:'random', seed:1,
   curve:[[0,0],[0.25,0.25],[0.5,0.5],[0.75,0.75],[1,1]],
-  glyphs:{plus:'on',box:'on',boxbar:'on',quad:'on',x:'on',grid3:'on',grid4:'on',solid:'on'}, bgGlyph:1,
+  glyphs:Object.fromEntries(GLYPHS.map(n => [n,'on'])), bgGlyph:1, glyphWeight:1,
+  tiers:'12221', hueShift:200, greySat:0.15, tierComp:1, valueMix:0.3,
   color:'source', palette:'neon', custom:['#050910','#2a3cff','#38e0f0','#ffffff'],
-  tint:'#50b4ff', bg:'#0a1222', sat:1.4, whiten:0.3, whitenPow:2.0, hdr:0.1,
-  glow:0.8, glowSize:7, glowPow:2.2, exposure:1.05, vignette:0.3,
+  tint:'#50b4ff', bg:'#1e2a48', sat:2.0, whiten:0.3, whitenPow:3.0, hdr:0.08,
+  glow:0.9, glowSize:8, glowPow:2.2, exposure:1.05, vignette:0.35,
 };
 
 const PRESETS = {
-  '原图配色': {color:'source', sat:1.5, contrast:1.05, whiten:0.2, whitenPow:2.0, hdr:0.05, glow:0.6, glowSize:6, glowPow:2.2, detail:1.0},
+  '原图配色': {color:'source', sat:2.0, bg:'#1e2a48', contrast:1.0, whiten:0.3, whitenPow:3.0, hdr:0.08, glow:0.9, glowSize:8, glowPow:2.2, detail:1.0, dither:0.45, ditherMode:'random', glyphWeight:1, cut:0},
   '霓虹蓝紫': {color:'palette', palette:'neon', contrast:1.25, whiten:0.85, whitenPow:2.0, hdr:0.3, glow:1.5, glowSize:9, glowPow:2.2, detail:1.0},
   '蓝+青绿':  {color:'palette', palette:'cyber', contrast:1.15, whiten:0.75, whitenPow:2.2, hdr:0.3, glow:1.35, glowSize:8, glowPow:2.0, detail:1.0},
   '品牌绿':   {color:'palette', palette:'green', contrast:1.0, whiten:0.18, whitenPow:2.0, hdr:0.05, glow:0.55, glowSize:6, glowPow:2.2, detail:1.0},
   '单色染色': {color:'tint', tint:'#50b4ff', sat:1.0, contrast:1.1, whiten:0.4, hdr:0.2, glow:1.0, glowSize:8, glowPow:2.2},
 };
+
+// 明度分层：每层可以有多个字形，层内按色相挑。例：12221 = #1 | #2 #3 | #4 #5 | #6 #7 | #8
+const TIER_PATTERNS = {'12221':[1,2,2,2,1], '1331':[1,3,3,1]};
+const TIER_LABEL = {'12221':'1-2-2-2-1（5 层）', '1331':'1-3-3-1（4 层）', flat:'每档一个字形'};
 
 // 控件定义：k=参数名, tip=鼠标悬停说明
 const SPEC = [
@@ -143,8 +163,16 @@ const SPEC = [
     {k:'dither', label:'抖动', min:0, max:4, step:0.01, tip:'0~1 只柔化过渡；1 以上开始打乱字形，越大越接近随机'},
     {k:'seed', label:'随机种子', min:1, max:999, step:1, show:p=>p.ditherMode==='random', tip:'换一个数就换一种随机分布，同一个数结果固定'},
   ]},
+  {group:'明度分层', open:true, items:[
+    {k:'tiers', label:'分层方式', type:'select', options:TIER_LABEL, tip:'明度决定落在哪一层；同一层有多个字形时，按色相挑其中一个'},
+    {k:'valueMix', label:'明度算法', min:0, max:1, step:0.01, tip:'0 = 人眼亮度（蓝紫会被算得很暗）；1 = RGB 最大值（各色相一样亮）'},
+    {k:'hueShift', label:'色相起点°', min:0, max:360, step:1, show:p=>p.tiers!=='flat', tip:'层内有 k 个字形时，色相轮从这里起均分成 k 段，依次对应层内字形；拖动可改变哪种颜色用哪个字形'},
+    {k:'greySat', label:'灰白阈值', min:0, max:0.6, step:0.01, show:p=>p.tiers!=='flat', tip:'饱和度低于此值（灰、白）色相不可靠，固定用层内第一个字形'},
+    {k:'tierComp', label:'层内亮度补偿', min:0, max:1, step:0.01, show:p=>p.tiers!=='flat', tip:'同层字形覆盖率不同，补偿后色相换字形时看起来一样亮'},
+  ]},
   {group:'字形（按暗→亮顺序）', rand:'glyph', open:true, glyphs:true},
   {group:'字形·颜色', open:false, items:[
+    {k:'glyphWeight', label:'字形轻重', min:0.1, max:1.5, step:0.01, show:()=>USE_ASSETS, tip:'素材字形的覆盖率增益；素材比内置点多时调小，防止亮部糊成白块'},
     {k:'bgGlyph', label:'底色字形亮度', min:0, max:3, step:0.01, tip:'设为「底色」的字形有多亮；1 = 与暗部底色相同，0 = 完全看不见'},
   ]},
   {group:'颜色', rand:'color', open:true, items:[
@@ -170,7 +198,8 @@ const SPEC = [
 ];
 
 // ------------------------------------------------------------------ 状态
-const STORE = 'dotmatrix.params.v1';
+// v3：默认改为明度分层（12221）+ 层内按色相选字形，旧存档会盖住新默认，所以换键
+const STORE = 'dotmatrix.params.v3';
 let P = loadParams();
 let img = null, imgName = 'image';
 
@@ -186,6 +215,7 @@ function mergeParams(src){
   for(const k in p.glyphs){ const v = p.glyphs[k];
     p.glyphs[k] = v === false ? 'off' : (v === true || v == null) ? 'on' : v; }
   if(!Array.isArray(p.curve) || p.curve.length < 2) p.curve = clone(DEFAULTS.curve);
+  if(p.ditherMode !== 'bayer' && p.ditherMode !== 'random') p.ditherMode = 'random';
   return p;
 }
 function saveParams(){ try{ localStorage.setItem(STORE, JSON.stringify(P)); }catch(e){} }
@@ -194,9 +224,11 @@ function saveParams(){ try{ localStorage.setItem(STORE, JSON.stringify(P)); }cat
 const $ = s => document.querySelector(s);
 const controls = $('#controls');
 const rowsByKey = {};
+const groupsWithShow = [];
 
 function buildUI(){
   controls.innerHTML = '';
+  groupsWithShow.length = 0;
   for(const g of SPEC){
     const d = document.createElement('details'); d.open = !!g.open;
     const sum = document.createElement('summary'); sum.textContent = g.group;
@@ -207,6 +239,7 @@ function buildUI(){
       sum.appendChild(rb);
     }
     d.appendChild(sum);
+    if(g.show) groupsWithShow.push({el:d, show:g.show});
     if(g.glyphs){ d.appendChild(buildGlyphPicker()); controls.appendChild(d); continue; }
     for(const it of g.items){ const r = buildRow(it); rowsByKey[it.k] = {row:r, it}; d.appendChild(r); }
     controls.appendChild(d);
@@ -398,7 +431,7 @@ function buildGlyphPicker(){
   for(const name of GLYPHS){
     const el = document.createElement('div'); el.className = 'glyph ' + (P.glyphs[name] || 'on');
     const cv = document.createElement('canvas'); cv.width = cv.height = 28;
-    const m = drawGlyph(name, 28, 0.12); const cx = cv.getContext('2d'); const id = cx.createImageData(28,28);
+    const m = glyphMasks(28, 0.12)[name]; const cx = cv.getContext('2d'); const id = cx.createImageData(28,28);
     for(let i=0;i<m.length;i++){ const v = m[i]*255; id.data[i*4]=v; id.data[i*4+1]=v; id.data[i*4+2]=v; id.data[i*4+3]=255; }
     cx.putImageData(id,0,0);
     el.append(cv, document.createTextNode(GLYPH_LABEL[name]));
@@ -527,6 +560,7 @@ function randomizeGroup(kind){
 function set(k, v){ pushHistory(k); P[k] = v; updateVisibility(); changed(); }
 function updateVisibility(){
   for(const k in rowsByKey){ const {row,it} = rowsByKey[k]; row.style.display = (!it.show || it.show(P)) ? '' : 'none'; }
+  for(const g of groupsWithShow) g.el.style.display = g.show(P) ? '' : 'none';
 }
 
 function buildPresets(){
@@ -566,10 +600,84 @@ function drawGlyph(name, size, inset){
   return m;
 }
 const glyphCache = new Map();
+const glyphImgs = new Map();
+let glyphReady = false;
+let glyphBox = null;   // 所有素材内容的并集包围盒，用来裁掉 PNG 自带的边距
+const glyphAlpha = new Map();   // 素材原图是否有透明区域（有 → 用 alpha 当遮罩，否则用亮度）
+
+function loadGlyphAssets(){
+  if(!USE_ASSETS) return Promise.resolve();
+  return Promise.all(GLYPH_ASSETS.map(a => new Promise(res => {
+    const im = new Image();
+    im.onload = () => { glyphImgs.set(a.name, im); res(); };
+    im.onerror = () => { console.warn('字形素材加载失败', a.name); res(); };
+    im.src = a.src;
+  }))).then(() => {
+    glyphReady = glyphImgs.size === GLYPH_ASSETS.length;
+    if(glyphReady) glyphBox = contentBox([...glyphImgs.values()]);
+  });
+}
+
+// 求一组字形图内容的并集包围盒（亮度或 alpha > 15%）。用并集而不是逐张裁，保持字形之间的相对大小
+function contentBox(imgs){
+  let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+  const W = imgs[0].naturalWidth, H = imgs[0].naturalHeight;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', {willReadFrequently:true});
+  for(const im of imgs){
+    g.clearRect(0, 0, W, H); g.drawImage(im, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data;
+    let alpha = false;
+    for(let i=3;i<d.length;i+=4) if(d[i] < 250){ alpha = true; break; }
+    glyphAlpha.set(im, alpha);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+      const k = (y*W+x)*4, v = alpha ? d[k+3] : Math.max(d[k], d[k+1], d[k+2]);
+      if(v > 38){ if(x<x0)x0=x; if(y<y0)y0=y; if(x>x1)x1=x; if(y>y1)y1=y; }
+    }
+  }
+  return x1 < 0 ? {x:0, y:0, w:W, h:H} : {x:x0, y:y0, w:x1-x0+1, h:y1-y0+1};
+}
+
+// 素材图 → size×size 的 0~1 遮罩（有透明区域取 alpha，否则取亮度）
+// 先裁掉素材自带边距，再按「格间留白」缩进绘制，和内置字形共用同一个留白参数
+function assetMask(name, size, inset){
+  const img = glyphImgs.get(name);
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  const off = size*clamp01(+inset || 0), inner = Math.max(1, size - 2*off);
+  const b = glyphBox || {x:0, y:0, w:img.naturalWidth, h:img.naturalHeight};
+  g.drawImage(img, b.x, b.y, b.w, b.h, off, off, inner, inner);
+  const d = g.getImageData(0, 0, size, size).data;
+  const m = new Float32Array(size*size);
+  // 透明与否看素材原图：缩进后格子四周本来就是透明的，不能拿画布判断
+  const alpha = glyphAlpha.get(img) === true;
+  for(let i=0;i<m.length;i++){
+    m[i] = alpha ? d[i*4+3]/255
+                 : (0.2126*d[i*4] + 0.7152*d[i*4+1] + 0.0722*d[i*4+2])/255;
+  }
+  return m;
+}
+
 function glyphMasks(size, inset){
-  const key = size+'|'+inset;
-  if(!glyphCache.has(key)){ const o = {}; for(const n of GLYPHS) o[n] = drawGlyph(n, size, inset); glyphCache.set(key, o); }
-  return glyphCache.get(key);
+  const w = (USE_ASSETS && glyphReady) ? Math.max(0.05, +P.glyphWeight || 1) : null;
+  const key = size + '|' + inset + '|' + (w === null ? 'b' : 'a' + w.toFixed(2));
+  if(glyphCache.has(key)) return glyphCache.get(key);
+  const o = {};
+  if(w === null){
+    for(const n of GLYPHS) o[n] = drawGlyph(n, size, inset);
+  } else {
+    GLYPHS.forEach((n, i) => {
+      const m = assetMask(n, size, inset);
+      // 最高档不衰减，否则亮部到不了纯白，出不来「白核」
+      if(w !== 1 && i < GLYPHS.length - 1)
+        for(let k=0;k<m.length;k++) m[k] = Math.min(1, m[k]*w);
+      o[n] = m;
+    });
+  }
+  if(glyphCache.size > 24) glyphCache.clear();
+  glyphCache.set(key, o);
+  return o;
 }
 
 // ------------------------------------------------------------------ 工具
@@ -654,8 +762,21 @@ function hash2(x, y, s){
   return (h >>> 0) / 4294967296 - .5;
 }
 
+// 按分层方式把字形切成若干层（元素是 GLYPHS 序号）；「关闭」的字形从层里剔除，空层丢弃。
+function tierGroups(){
+  const n = GLYPHS.length, on = i => (P.glyphs[GLYPHS[i]] || 'on') !== 'off';
+  const sizes = TIER_PATTERNS[P.tiers];
+  let groups;
+  if(sizes && sizes.reduce((a,b)=>a+b,0) === n){
+    groups = []; let i = 0;
+    for(const k of sizes){ groups.push([...Array(k).keys()].map(j => i+j)); i += k; }
+  }else groups = GLYPHS.map((_, i) => [i]);
+  groups = groups.map(g => g.filter(on)).filter(g => g.length);
+  return groups.length >= 2 ? groups : GLYPHS.map((_, i) => [i]);
+}
+
 function render(){
-  if(!img) return;
+  if(!img || (USE_ASSETS && !glyphReady)) return;
   const t0 = performance.now();
   const IW = img.naturalWidth || img.width, IH = img.naturalHeight || img.height;
   const sx = IW*P.cropL/100, sy = IH*P.cropT/100;
@@ -666,7 +787,12 @@ function render(){
   const d = downsample(img, sx, sy, sw, sh, cols, rows);
   const R = new Float32Array(N), G = new Float32Array(N), B = new Float32Array(N);
   let lum = new Float32Array(N);
-  for(let i=0;i<N;i++){ R[i]=d[i*4]/255; G[i]=d[i*4+1]/255; B[i]=d[i*4+2]/255; lum[i]=.2126*R[i]+.7152*G[i]+.0722*B[i]; }
+  const vm = clamp01(+P.valueMix || 0);
+  for(let i=0;i<N;i++){
+    R[i]=d[i*4]/255; G[i]=d[i*4+1]/255; B[i]=d[i*4+2]/255;
+    // 明度 = 人眼亮度 与 RGB 最大值 的混合（后者不会把蓝紫算得特别暗）
+    lum[i] = (.2126*R[i]+.7152*G[i]+.0722*B[i])*(1-vm) + Math.max(R[i],G[i],B[i])*vm;
+  }
 
   if(P.auto){
     const s = Float32Array.from(lum).sort();
@@ -716,22 +842,48 @@ function render(){
   }
 
   // 字形量化
-  let names = GLYPHS.filter(n => (P.glyphs[n] || 'on') !== 'off');
-  if(names.length < 2) names = GLYPHS.slice();
-  const LV = names.length;
+  const names = GLYPHS;
+  const groups = tierGroups(), T = groups.length;
   const C = Math.max(2, P.cell|0);
   const all = glyphMasks(C, P.inset);
   const masks = names.map(n => all[n]);
   const isBg = names.map(n => (P.glyphs[n] || 'on') === 'bg');
   const bgFloor = P.color === 'palette' ? (() => { const t = paletteLUT(); return [t[0],t[1],t[2]]; })() : hex2rgb(P.bg);
   const BGR = Math.min(1, bgFloor[0]*P.bgGlyph), BGG = Math.min(1, bgFloor[1]*P.bgGlyph), BGB = Math.min(1, bgFloor[2]*P.bgGlyph);
+  // 层内亮度补偿系数：层平均覆盖率 / 本字形覆盖率
+  const comp = new Float32Array(names.length).fill(1);
+  if(P.tierComp > 0){
+    const cov = masks.map(m => { let s = 0; for(let k=0;k<m.length;k++) s += m[k]; return Math.max(1e-4, s/m.length); });
+    for(const g of groups){
+      const mean = g.reduce((a, j) => a + cov[j], 0)/g.length;
+      for(const j of g) comp[j] = 1 + (Math.min(1.6, Math.max(0.6, mean/cov[j])) - 1)*P.tierComp;
+    }
+  }
   const level = new Uint8Array(N);
   for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
     const i = y*cols+x, l = L[i];
-    if(l < P.cut){ level[i] = 0; continue; }
-    const nz = P.ditherMode === 'random' ? hash2(x, y, P.seed|0) : BAYER[(y&3)*4+(x&3)];
-    const lq = l + nz*P.dither/(LV-1);
-    level[i] = Math.max(0, Math.min(LV-1, Math.round(lq*(LV-1))));
+    // 1) 明度 → 层
+    let t = 0;
+    if(l >= P.cut){
+      const nz = P.ditherMode === 'random' ? hash2(x, y, P.seed|0) : BAYER[(y&3)*4+(x&3)];
+      const lq = l + nz*P.dither/Math.max(1, T-1);
+      t = Math.max(0, Math.min(T-1, Math.round(lq*(T-1))));
+    }
+    // 2) 层内按色相挑字形
+    const g = groups[t];
+    let j = 0;
+    if(g.length > 1){
+      const r = R[i], gg = G[i], b = B[i];
+      const mx = Math.max(r,gg,b), mn = Math.min(r,gg,b), dd = mx - mn;
+      if(mx > 1e-4 && dd/mx >= P.greySat){
+        let h = mx === r ? ((gg-b)/dd) % 6 : mx === gg ? (b-r)/dd + 2 : (r-gg)/dd + 4;
+        h = ((h*60 - P.hueShift) % 360 + 360) % 360;
+        j = Math.min(g.length-1, Math.floor(h/(360/g.length)));
+      }
+    }
+    const lv = g[j];
+    level[i] = lv;
+    if(comp[lv] !== 1){ CR[i] *= comp[lv]; CG[i] *= comp[lv]; CB[i] *= comp[lv]; }
   }
 
   // 合成
@@ -843,9 +995,12 @@ window.addEventListener('keydown', e => {
   if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey){ e.preventDefault(); undo(); }
 });
 
-buildPresets();
-buildUI();
-updateUndoBtn();
+loadGlyphAssets().then(() => {
+  buildPresets();
+  buildUI();
+  updateUndoBtn();
+  if(img) changed();
+});
 </script>
 </body>
 </html>
